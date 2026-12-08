@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Conversation assets",
+    "description": "Adds an Assets tab to every conversation listing the files this conversation saved or delivered, newest first, one current artifact per file. Each card can open the native macOS share sheet (including AirDrop), preview in the right Sidebar, copy the file, reveal it in Finder or the platform file manager, or copy its full path. Filter by major type and by the extensions present. The Client hides actions unavailable on the Host platform; Share and Copy file are macOS-only. Native actions run on the Host machine, upload nothing, and read no other Session."
+  }
+}

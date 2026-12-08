@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-assets-view
+      name: '@local/dsh-assets-view'
