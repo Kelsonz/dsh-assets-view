@@ -20,7 +20,8 @@
     "LICENSE",
     "CHANGELOG.md",
     "SECURITY.md",
-    "scripts"
+    "scripts",
+    "assets/screenshot-demo.png"
   ],
   "dsh": {
     "bundle": {

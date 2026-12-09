@@ -4,6 +4,12 @@ DSH 会话视图插件：在会话顶部「对话 / 轨迹」旁增加一个 **�
 
 A DSH conversation-view plugin: adds an **Assets** tab beside Chat and Trajectory. It lists the files this conversation saved or explicitly delivered, newest first, one card per current file. Each card offers platform-gated native Share (macOS, including AirDrop), Copy file (macOS), Show in Finder / file manager, Preview, and Copy path.
 
+## 截图 / Screenshot
+
+> 截图使用虚构演示数据，不包含真实账号、用量或会话内容。
+
+<img src="assets/screenshot-demo.png" alt="Conversation Assets 演示" width="860">
+
 ## 界面 / What you get
 
 - **当前对话的产物清单**：按最后一次保存时间倒序排列，最新的产物在最上面。
