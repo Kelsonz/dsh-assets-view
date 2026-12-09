@@ -21,7 +21,9 @@
     "CHANGELOG.md",
     "SECURITY.md",
     "scripts",
-    "assets/screenshot-demo.png"
+    "assets/screenshot-demo.png",
+    "assets/icon-180.png",
+    "screenshots.json"
   ],
   "dsh": {
     "bundle": {
@@ -55,5 +57,10 @@
   },
   "scripts": {
     "check": "node --check index.js && node --check client.js && node scripts/check.mjs"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kelsonz/dsh-assets-view.git"
+  },
+  "homepage": "https://github.com/Kelsonz/dsh-assets-view#readme"
 }
