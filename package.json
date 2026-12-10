@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-assets-view",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "A cross-platform conversation Assets tab for DeepSeek Harness: current files, newest first, type/extension filters, native macOS sharing, and platform-gated native actions.",

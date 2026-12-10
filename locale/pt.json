@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Recursos da conversa",
+    "description": "Adiciona uma aba Assets a cada conversa com os arquivos salvos ou entregues, mais recentes primeiro, com filtros por tipo e extensão. No macOS, permite compartilhar pelo painel do sistema (incluindo AirDrop), copiar o arquivo e mostrar no Finder; no Windows/Linux, as ações indisponíveis ficam ocultas. Compartilhar e copiar arquivos estão disponíveis apenas no macOS."
+  }
+}

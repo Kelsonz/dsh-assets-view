@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Recursos de la conversación",
+    "description": "Añade una pestaña Assets a cada conversación con los archivos que guardó o entregó, ordenados del más reciente al más antiguo, con filtros por tipo y extensión. En macOS permite compartir con el panel del sistema (incluido AirDrop), copiar el archivo y mostrarlo en Finder; en Windows/Linux oculta las acciones no disponibles. Compartir y copiar archivos solo están disponibles en macOS."
+  }
+}

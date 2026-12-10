@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Konversations-Assets",
+    "description": "Fügt jeder Unterhaltung einen Assets-Tab hinzu, der die gespeicherten oder übergebenen Dateien mit dem neuesten zuerst und Filtern nach Typ und Endung zeigt. Unter macOS stehen Teilen über das Systemmenü (einschließlich AirDrop), Datei kopieren und Im Finder anzeigen zur Verfügung; unter Windows/Linux werden nicht verfügbare Aktionen ausgeblendet. Teilen und Datei kopieren sind nur unter macOS verfügbar."
+  }
+}

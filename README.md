@@ -24,7 +24,15 @@ A DSH conversation-view plugin: adds an **Assets** tab beside Chat and Trajector
 - **文件信息**：通过 DSH 文件资源读取当前文件大小；读取失败时明确提示。
 - **加载更早对话**：会话历史尚未全部加载时，继续加载更早的回合，产物列表随之更新。
 - **空状态**：说明怎样让 Agent 产生第一个产物。
-- **跟随界面语言**：中文 / English。
+- **跟随界面语言**：中文、English、日本語、Español、Français、Deutsch、Русский、Português (Brasil)。
+
+## 语言 / Languages
+
+界面文案和插件详情跟随 DSH 的界面语言。当前支持 DSH 内置的 8 种语言：
+
+中文 · English · 日本語 · Español · Français · Deutsch · Русский · Português (Brasil)
+
+插件详情页的标题与说明在 `locale/<lang>.json`；会话视图内文案在 `client.js` 的对应字典。缺失语言时回退到 English。
 
 ## 原生操作 / Native actions
 

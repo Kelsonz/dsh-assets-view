@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Ressources de la conversation",
+    "description": "Ajoute un onglet Assets à chaque conversation avec les fichiers qu’elle a enregistrés ou livrés, du plus récent au plus ancien, avec des filtres par type et extension. Sur macOS, partage via le panneau système (AirDrop inclus), copie du fichier et affichage dans le Finder ; sur Windows/Linux, les actions indisponibles sont masquées. Le partage et la copie de fichiers sont réservés à macOS."
+  }
+}

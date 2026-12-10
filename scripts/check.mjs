@@ -15,7 +15,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const manifest = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
 
 assert.equal(manifest.name, '@local/dsh-assets-view')
-assert.equal(manifest.version, '0.3.0')
+assert.equal(manifest.version, '0.4.0')
 assert.equal(manifest.type, 'module')
 assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
 assert.equal(manifest.dsh.client.platform, 'web')
@@ -28,7 +28,7 @@ assert.ok(manifest.files.includes('scripts'))
 for (const file of ['index.js', 'client.js', 'cordis.patch.yml', 'icon.svg', 'README.md', 'LICENSE', 'CHANGELOG.md', 'SECURITY.md']) {
   assert.ok(existsSync(join(root, file)), `missing ${file}`)
 }
-for (const locale of ['zh', 'en']) {
+for (const locale of ['zh', 'en', 'ja', 'es', 'fr', 'de', 'ru', 'pt']) {
   const data = JSON.parse(await readFile(join(root, 'locale', `${locale}.json`), 'utf8'))
   assert.ok(data.meta.title, `${locale} title`)
   assert.ok(data.meta.description, `${locale} description`)
@@ -39,9 +39,42 @@ assert.match(client, /conversation\.view/)
 assert.match(client, /dsh-resource:\/\/file\/session\//)
 assert.match(client, /dsh-assets\/capabilities/)
 assert.match(client, /fallbackCopyText/)
+assert.match(client, /ja: JA, es: ES, fr: FR, de: DE, ru: RU, pt: PT/)
 assert.doesNotMatch(client, /\/Users\/kelsonz/)
 assert.doesNotMatch(client, /node_modules/)
 assert.doesNotMatch(client, /VersionRow|versionTimeline|latestVersion/)
+
+// The UI dictionaries are defined as flat object literals in client.js.
+// Extract them through their source anchors; each locale must carry the
+// exact English key set and the same {placeholders}.
+const dictionaryNames = ['ZH', 'EN', 'JA', 'ES', 'FR', 'DE', 'RU', 'PT']
+const anchors = dictionaryNames.map(name => ({ name, index: client.indexOf(`const ${name} = {`) }))
+anchors.push({ name: 'CSS', index: client.indexOf('const CSS = `') })
+anchors.push({ name: 'cx', index: client.indexOf('    function cx()') })
+anchors.sort((left, right) => left.index - right.index)
+for (const anchor of anchors) assert.ok(anchor.index >= 0, `missing dictionary ${anchor.name}`)
+const dictionaries = {}
+for (let index = 0; index < anchors.length; index += 1) {
+  const anchor = anchors[index]
+  if (!dictionaryNames.includes(anchor.name)) continue
+  const start = anchor.index + `const ${anchor.name} = `.length
+  const next = anchors[index + 1]
+  const source = client.slice(start, next.index).trim()
+  dictionaries[anchor.name] = Function(`return (${source})`)()
+}
+const baselineKeys = Object.keys(dictionaries.EN).sort()
+assert.ok(baselineKeys.length >= 60)
+for (const name of dictionaryNames) {
+  const dictionary = dictionaries[name]
+  assert.deepEqual(Object.keys(dictionary).sort(), baselineKeys, `${name} key set`)
+  for (const key of baselineKeys) {
+    assert.equal(typeof dictionary[key], 'string', `${name}.${key} string`)
+    assert.notEqual(dictionary[key].trim(), '', `${name}.${key} non-empty`)
+    const placeholders = text => [...text.matchAll(/\{[a-zA-Z]+\}/g)].map(match => match[0]).sort().join(',')
+    assert.equal(placeholders(dictionary[key]), placeholders(dictionaries.EN[key]), `${name}.${key} placeholders`)
+  }
+}
+
 
 const host = await readFile(join(root, 'index.js'), 'utf8')
 assert.match(host, /dsh-assets\/action/)
